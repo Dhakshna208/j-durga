@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePing - Caregiver Dashboard</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Caregiver Dashboard</h1>
+            <p>Monitoring <span id="elder-name-view">...</span></p>
+        </header>
+
+        <div class="card status-card">
+            <h2>Current Status</h2>
+            <div id="status-display" class="status-indicator">
+                Checking...
+            </div>
+            <p id="last-checkin-time"></p>
+        </div>
+
+        <div class="card">
+            <h2>Elder Settings (Update Login)</h2>
+            <div class="form-group">
+                <input type="text" id="edit-elder-name" placeholder="Name">
+                <input type="email" id="edit-elder-email" placeholder="Email">
+                <input type="text" id="edit-elder-pin" placeholder="PIN">
+                <button onclick="updateElderSettings()" class="btn child-btn">Save Settings</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Latest Well-being Selfie</h2>
+            <div id="selfie-container">
+                <p>No selfie uploaded today.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Recent History</h2>
+            <table id="history-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Mood</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Rows populated by JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Manage Daily Reminders</h2>
+            <div class="form-group">
+                <input type="text" id="rem-msg" placeholder="Reminder Message (e.g. Take meds)">
+                <input type="time" id="rem-time">
+                <button onclick="addReminder()" class="btn child-btn">Add Reminder</button>
+            </div>
+            <ul id="mgmt-reminder-list"></ul>
+        </div>
+
+        <div class="card">
+            <h2>Emergency Contacts</h2>
+            <div class="form-group">
+                <input type="text" id="con-name" placeholder="Name">
+                <input type="text" id="con-phone" placeholder="Phone">
+                <input type="email" id="con-email" placeholder="Email">
+                <button onclick="addContact()" class="btn child-btn">Add Contact</button>
+            </div>
+            <div id="contacts-list" class="contacts-list">
+                <!-- Contacts populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePing - Elder Portal</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="login-view" class="container">
+        <h1>Welcome Back</h1>
+        <p>Please enter your details to check in.</p>
+        <input type="email" id="email" placeholder="Your Email">
+        <input type="password" id="pin" placeholder="Your PIN">
+        <button id="login-btn" class="btn elder-btn" style="width: 100%; border:none;">LOG IN</button>
+    </div>
+
+    <div id="checkin-view" class="container" style="display: none;">
+        <header>
+            <h1>Hello, <span id="elder-name">...</span>!</h1>
+            <p id="current-date"></p>
+        </header>
+
+        <div class="card checkin-card">
+            <h2>Current Mood</h2>
+            <div class="mood-selector">
+                <button class="mood-btn" data-mood="Good">😊 Good</button>
+                <button class="mood-btn" data-mood="Okay">😐 Okay</button>
+                <button class="mood-btn" data-mood="Not Good">😟 Not Good</button>
+            </div>
+
+            <h2>Well-being Selfie (Optional)</h2>
+            <input type="file" id="selfie-input" accept="image/*" capture="user">
+
+            <button id="checkin-btn" class="btn elder-btn big-checkin">I'M OKAY TODAY</button>
+        </div>
+
+        <div class="card">
+            <h2>Reminders</h2>
+            <ul id="reminder-list">
+                <li>No reminders for today.</li>
+            </ul>
+        </div>
+
+        <button id="emergency-btn" class="btn danger-btn">⚠️ EMERGENCY ALERT</button>
+
+        <div class="contacts-grid" id="contacts-list">
+            <!-- Contacts populated by JS -->
+        </div>
+
+        <footer style="margin-top: 4rem; text-align: center;">
+            <button onclick="requestLogout()"
+                style="background: none; border: 1px solid #ccc; color: #777; padding: 10px 20px; border-radius: 8px; cursor: pointer;">
+                SIGN OUT
+            </button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
